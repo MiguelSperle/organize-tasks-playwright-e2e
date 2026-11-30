@@ -1,16 +1,16 @@
 import { Page, Locator } from '@playwright/test';
+import { BasePage } from './base-page';
 
-export class AuthenticationPage {
+export class AuthenticationPage extends BasePage {
     readonly identifierInput: Locator;
     readonly passwordInput: Locator;
     readonly authenticateButton: Locator;
-    readonly errorMessage: Locator;
 
     constructor(readonly page: Page) {
+        super(page);
         this.identifierInput = this.page.getByLabel('Email or Username');
         this.passwordInput = this.page.getByLabel('Password');
         this.authenticateButton = this.page.getByRole('button', { name: 'Authenticate' });
-        this.errorMessage = this.page.getByTestId('authentication-error-message');
     }
 
     async goto(): Promise<void> {

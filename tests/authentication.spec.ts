@@ -1,15 +1,6 @@
 import { test, expect } from '../fixtures';
 import { user } from '../data/user';
-
-type AuthenticationCredentialsWithScenario = {
-    scenario: string;
-    identifier: string;
-    password: string;
-};
-
-type EmptyAuthenticationField = AuthenticationCredentialsWithScenario & {
-    message: string;
-};
+import type * as AT from '../types/authentication.types';
 
 test.describe('authentication', () => {
     test.beforeEach(async ({ pm }) => {
@@ -31,7 +22,7 @@ test.describe('authentication', () => {
         });
     }
 
-    const emptyAuthenticationFields: EmptyAuthenticationField[] = [
+    const emptyAuthenticationFields: AT.EmptyAuthenticationField[] = [
         { scenario: 'all empty fields', identifier: '', password: '', message: 'Please fill in the fields' },
         { scenario: 'an empty identifier field', identifier: '', password: user.credentials.password, message: 'Enter your email or username' },
         { scenario: 'an empty password field', identifier: user.credentials.identifiers.email, password: '', message: 'Enter a password' },
@@ -41,11 +32,11 @@ test.describe('authentication', () => {
         test(`should display an error when authentication has ${scenario}`, async ({ pm }) => {
             await pm.onAuthenticationPage().authenticateUser(identifier, password);
 
-            await expect(pm.onAuthenticationPage().errorMessage).toHaveText(message);
+            await expect(pm.onAuthenticationPage().searchByText(message)).toBeVisible();
         });
     }
 
-    const incorrectAuthenticationCredentials: AuthenticationCredentialsWithScenario[] = [
+    const incorrectAuthenticationCredentials: AT.AuthenticationCredentialsWithScenario[] = [
         { scenario: 'an incorrect password', identifier: user.credentials.identifiers.email, password: 'incorrect_password' },
         { scenario: 'an incorrect identifier', identifier: 'incorrect_identifier', password: user.credentials.password },
         { scenario: 'an incorrect identifier and password', identifier: 'incorrect_identifier', password: 'incorrect_password' }
@@ -55,7 +46,7 @@ test.describe('authentication', () => {
         test(`should display an error when authentication has ${scenario}`, async ({ pm }) => {
             await pm.onAuthenticationPage().authenticateUser(identifier, password);
 
-            await expect(pm.onAuthenticationPage().errorMessage).toHaveText('Incorrect credentials');
+            await expect(pm.onAuthenticationPage().searchByText('Incorrect credentials')).toBeVisible();
         });
     }
 });

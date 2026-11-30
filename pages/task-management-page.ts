@@ -1,36 +1,40 @@
 import { Locator, Page } from '@playwright/test';
-import { TaskStatus } from '../data/tasks';
+import type { TaskStatus } from '../data/tasks';
+import { BasePage } from './base-page';
 
-export class TaskManagementPage {
+export class TaskManagementPage extends BasePage {
     readonly newTaskButton: Locator;
     readonly titleInput: Locator;
     readonly descriptionInput: Locator;
     readonly dueDateInput: Locator;
     readonly statusDropdown: Locator;
     readonly createTaskButton: Locator;
-    readonly tasks: Locator;
+    readonly editTaskButton: Locator;
     readonly updateTaskButton: Locator;
+    readonly tasks: Locator;
 
     constructor(readonly page: Page) {
-        this.newTaskButton = this.page.getByRole('button', { name: 'New task' })
+        super(page);
+        this.newTaskButton = this.page.getByRole('button', { name: 'New task' });
         this.titleInput = this.page.getByLabel('Title');
         this.descriptionInput = this.page.getByLabel('Description');
         this.dueDateInput = this.page.getByLabel('Due date');
         this.statusDropdown = this.page.getByLabel('Status', { exact: true });
         this.createTaskButton = this.page.getByRole('button', { name: 'Create task' });
-        this.tasks = this.page.getByTestId('task-card');
+        this.editTaskButton = this.page.getByRole('button', { name: 'Edit' });
         this.updateTaskButton = this.page.getByRole('button', { name: 'Update task' });
+        this.tasks = this.page.getByTestId('task-card');
     }
 
     async goto(): Promise<void> {
         await this.page.goto('/manage-tasks');
     }
 
-    async fillTaskForm(title: string, description: string, dueDate: string, status: TaskStatus): Promise<void> {
-        await this.titleInput.fill(title);
-        await this.descriptionInput.fill(description);
-        await this.dueDateInput.fill(dueDate);
-        await this.statusDropdown.selectOption(status);
+    async fillTaskForm(title?: string, description?: string, dueDate?: string, status?: TaskStatus): Promise<void> {
+        if (title !== undefined) await this.titleInput.fill(title);
+        if (description !== undefined) await this.descriptionInput.fill(description);
+        if (dueDate !== undefined) await this.dueDateInput.fill(dueDate);
+        if (status !== undefined) await this.statusDropdown.selectOption(status);
     }
 
     async createTask(title: string, description: string, dueDate: string, status: TaskStatus): Promise<void> {
@@ -39,28 +43,24 @@ export class TaskManagementPage {
         await this.createTaskButton.click();
     }
 
-    toast(message: string): Locator {
-        return this.page.getByText(message);
+    async updateTask(
+        changes: {
+            newTitle?: string, newDescription?: string, newDueDate?: string,
+            newStatus?: TaskStatus
+        }
+    ): Promise<void> {
+        await this.editTaskButton.click();
+        await this.fillTaskForm(changes.newTitle, changes.newDescription, changes.newDueDate, changes.newStatus);
+        await this.updateTaskButton.click();
     }
 
-    filterTaskByTitle(title: string): Locator {
+    searchTaskByTitle(title: string): Locator {
         return this.tasks.filter({
-            has: this.page.getByTestId('task-title').getByText(title, { exact: true })
+            has: this.page.getByTestId('task-title').getByText(title)
         });
     }
 
-    editButton(currentTitle: string): Locator {
-        return this.filterTaskByTitle(currentTitle).getByRole('button', { name: 'Edit' });
-    }
-
-    async updateTask(
-        currentTitle: string, changes: {
-            newTitle: string, newDescription: string,
-            newDueDate: string, newStatus: TaskStatus
-        }
-    ): Promise<void> {
-        await this.editButton(currentTitle).click();
-        await this.fillTaskForm(changes.newTitle, changes.newDescription, changes.newDueDate, changes.newStatus);
-        await this.updateTaskButton.click();
+    searchByTaskStatus(title: string, status: TaskStatus): Locator {
+        return this.searchTaskByTitle(title).getByText(status);
     }
 }

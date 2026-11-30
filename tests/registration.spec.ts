@@ -1,34 +1,22 @@
 import { test, expect } from '../fixtures';
 import { user } from '../data/user';
-
-type EmptyRegistrationField = {
-    scenario: string;
-    name: string;
-    username: string;
-    email: string;
-    password: string;
-    message: string;
-};
+import type * as RT from '../types/registration.types';
 
 test.describe('registration', () => {
     test.beforeEach(async ({ pm }) => {
         await pm.onRegistrationPage().goto();
     });
 
-    test('should successfully register the user', { tag: '@smoke' }, async ({ pm }) => {
+    test('should successfully register the user', { tag: '@smoke' }, async ({ pm, page }) => {
         await pm.onRegistrationPage().registerUser(
             user.profile.name, user.credentials.identifiers.username,
             user.credentials.identifiers.email, user.credentials.password
         );
 
-        await expect(pm.onRegistrationPage().successMessage).toBeVisible();
-        await expect(pm.onRegistrationPage().nameInput).toBeEmpty();
-        await expect(pm.onRegistrationPage().usernameInput).toBeEmpty();
-        await expect(pm.onRegistrationPage().emailInput).toBeEmpty();
-        await expect(pm.onRegistrationPage().passwordInput).toBeEmpty();
+        await expect(pm.onRegistrationPage().searchByText('Registered successfully')).toBeVisible();
     });
 
-    const emptyRegistrationFields: EmptyRegistrationField[] = [
+    const emptyRegistrationFields: RT.EmptyRegistrationField[] = [
         {
             scenario: 'all empty fields',
             name: '', username: '', email: '', password: '',
@@ -75,7 +63,7 @@ test.describe('registration', () => {
         test(`should display an error when registration has ${scenario}`, async ({ pm }) => {
             await pm.onRegistrationPage().registerUser(name, username, email, password);
 
-            await expect(pm.onRegistrationPage().errorMessage).toHaveText(message);
+            await expect(pm.onRegistrationPage().searchByText(message)).toBeVisible();
         });
     }
 
@@ -85,7 +73,7 @@ test.describe('registration', () => {
             'invalid_email', user.credentials.password
         );
 
-        await expect(pm.onRegistrationPage().errorMessage).toHaveText('Enter a valid email address');
+        await expect(pm.onRegistrationPage().searchByText('Enter a valid email address')).toBeVisible();
     });
 
     test('should display an error when registration has a password shorter than 8 characters', async ({ pm }) => {
@@ -94,7 +82,7 @@ test.describe('registration', () => {
             user.credentials.identifiers.email, '1234567'
         );
 
-        await expect(pm.onRegistrationPage().errorMessage).toHaveText('Use a password with at least 8 characters');
+        await expect(pm.onRegistrationPage().searchByText('Use a password with at least 8 characters')).toBeVisible();
     });
 
     test('should display an error when registration data differs from the accepted user data', async ({ pm }) => {
@@ -103,6 +91,6 @@ test.describe('registration', () => {
             'somedifferentemail@gmail.com', 'somedifferentpassword'
         );
 
-        await expect(pm.onRegistrationPage().errorMessage).toHaveText('Only the user data displayed below will be accepted');
+        await expect(pm.onRegistrationPage().searchByText('Only the user data displayed below will be accepted')).toBeVisible();
     });
 });

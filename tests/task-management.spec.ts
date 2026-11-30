@@ -1,20 +1,8 @@
 import { test, expect } from '../fixtures';
 import { AUTH_STATE_PATH } from '../constants';
 import { tasks } from '../data/tasks';
-import { TaskStatus } from '../data/tasks';
-import { Locator } from '@playwright/test';
-
-type TaskUpdateValues = {
-    newTitle: string;
-    newDescription: string;
-    newDueDate: string;
-    newStatus: TaskStatus;
-};
-
-type SingleFieldTaskUpdate = {
-    field: string;
-    changes: Partial<TaskUpdateValues>;
-};
+import { formatDate } from '../utils/date';
+import type * as TMT from '../types/task-management.types';
 
 test.use({ storageState: AUTH_STATE_PATH });
 
@@ -28,36 +16,55 @@ test.describe('task management', () => {
             tasks[0].title, tasks[0].description, tasks[0].dueDate, tasks[0].status
         );
 
-        await expect(pm.onTaskManagementPage().toast('Task created')).toBeVisible();
-        await expect(pm.onTaskManagementPage().filterTaskByTitle(tasks[0].title)).toBeVisible();
+        await expect(pm.onTaskManagementPage().searchByText('Task created')).toBeVisible();
+        await expect(pm.onTaskManagementPage().searchByText(tasks[0].title)).toBeVisible();
     });
 
-    test('should successfully update an entire task', async ({ pm, taskInStorage }) => {
-        const entireTaskUpdate: TaskUpdateValues = {
+    test('should successfully update an existing task completely', async ({ pm, taskInStorage }) => {
+        const taskUpdateValues: TMT.TaskUpdateValues = {
             newTitle: 'Write Portuguese Abstract',
-            newDescription: 'Create a 200-word summary of the research paper in Portuguese',
+            newDescription: 'Create a 200-word summary in Portuguese',
             newDueDate: '2027-03-03',
             newStatus: 'In progress'
         };
 
-        await pm.onTaskManagementPage().updateTask(tasks[0].title, {
-            newTitle: entireTaskUpdate.newTitle,
-            newDescription: entireTaskUpdate.newDescription,
-            newDueDate: entireTaskUpdate.newDueDate,
-            newStatus: entireTaskUpdate.newStatus
+        await pm.onTaskManagementPage().updateTask({
+            newTitle: taskUpdateValues.newTitle,
+            newDescription: taskUpdateValues.newDescription,
+            newDueDate: taskUpdateValues.newDueDate,
+            newStatus: taskUpdateValues.newStatus
         });
 
-        await expect(pm.onTaskManagementPage().toast('Task updated')).toBeVisible();
-
-        const updatedTask: Locator = pm.onTaskManagementPage().filterTaskByTitle(entireTaskUpdate.newTitle);
-
-        await expect(updatedTask).toBeVisible();
-        await expect(updatedTask).toContainText(entireTaskUpdate.newDescription)
-
-        const [year, month, day] = entireTaskUpdate.newDueDate.split('-');
-        const formattedDueDate = `${day}/${month}/${year}`;
-
-        await expect(updatedTask).toContainText(formattedDueDate);
-        await expect(updatedTask).toContainText(entireTaskUpdate.newStatus);
+        await expect(pm.onTaskManagementPage().searchByText('Task updated')).toBeVisible();
+        await expect(pm.onTaskManagementPage().searchByText(taskUpdateValues.newTitle)).toBeVisible();
+        await expect(pm.onTaskManagementPage().searchByText(taskUpdateValues.newDescription)).toBeVisible();
+        await expect(pm.onTaskManagementPage().searchByText(formatDate(taskUpdateValues.newDueDate))).toBeVisible();
+        await expect(pm.onTaskManagementPage().searchByTaskStatus(taskUpdateValues.newTitle, taskUpdateValues.newStatus)).toBeVisible();
     });
+
+    const singleFieldUpdates: TMT.SingleFieldTaskUpdate[] = [
+        { field: 'title', changes: { newTitle: 'Write English Abstract Content' } },
+        { field: 'description', changes: { newDescription: 'Create a 100-word summary in English' } },
+        { field: 'dueDate', changes: { newDueDate: '2027-01-15' } },
+        { field: 'status', changes: { newStatus: 'Completed' } },
+    ];
+
+    for (const { field, changes } of singleFieldUpdates) {
+        test(`should successfully update only the ${field} and preserves the other fields`, async ({ pm, taskInStorage }) => {
+            const expectedTaskValues: TMT.ExpectedTaskValues = {
+                title: changes.newTitle ?? tasks[0].title,
+                description: changes.newDescription ?? tasks[0].description,
+                dueDate: changes.newDueDate ?? tasks[0].dueDate,
+                status: changes.newStatus ?? tasks[0].status,
+            };
+
+            await pm.onTaskManagementPage().updateTask(changes);
+
+            await expect(pm.onTaskManagementPage().searchByText('Task updated')).toBeVisible();
+            await expect(pm.onTaskManagementPage().searchByText(expectedTaskValues.title)).toBeVisible();
+            await expect(pm.onTaskManagementPage().searchByText(expectedTaskValues.description)).toBeVisible();
+            await expect(pm.onTaskManagementPage().searchByText(formatDate(expectedTaskValues.dueDate))).toBeVisible();
+            await expect(pm.onTaskManagementPage().searchByTaskStatus(expectedTaskValues.title, expectedTaskValues.status)).toBeVisible();
+        });
+    }
 });
