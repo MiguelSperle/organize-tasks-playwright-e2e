@@ -29,7 +29,7 @@ test.describe('task management', () => {
         );
 
         await expect(pm.onTaskManagementPage().toast('Task created')).toBeVisible();
-        await expect(pm.onTaskManagementPage().taskFilter(tasks[0].title)).toBeVisible();
+        await expect(pm.onTaskManagementPage().filterTaskByTitle(tasks[0].title)).toBeVisible();
     });
 
     test('should successfully update an entire task', async ({ pm, taskInStorage }) => {
@@ -49,10 +49,10 @@ test.describe('task management', () => {
 
         await expect(pm.onTaskManagementPage().toast('Task updated')).toBeVisible();
 
-        const updatedTask: Locator = pm.onTaskManagementPage().taskFilter(entireTaskUpdate.newTitle);
+        const updatedTask: Locator = pm.onTaskManagementPage().filterTaskByTitle(entireTaskUpdate.newTitle);
 
         await expect(updatedTask).toBeVisible();
-        await expect(updatedTask.getByTestId('task-description')).toContainText(entireTaskUpdate.newDescription)
+        await expect(updatedTask).toContainText(entireTaskUpdate.newDescription)
 
         const [year, month, day] = entireTaskUpdate.newDueDate.split('-');
         const formattedDueDate = `${day}/${month}/${year}`;

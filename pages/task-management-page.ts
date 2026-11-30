@@ -43,14 +43,14 @@ export class TaskManagementPage {
         return this.page.getByText(message);
     }
 
-    taskFilter(title: string): Locator {
+    filterTaskByTitle(title: string): Locator {
         return this.tasks.filter({
             has: this.page.getByTestId('task-title').getByText(title, { exact: true })
         });
     }
 
     editButton(currentTitle: string): Locator {
-        return this.taskFilter(currentTitle).getByRole('button', { name: 'Edit' });
+        return this.filterTaskByTitle(currentTitle).getByRole('button', { name: 'Edit' });
     }
 
     async updateTask(
