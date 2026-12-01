@@ -12,6 +12,7 @@ export class TaskManagementPage extends BasePage {
     readonly editTaskButton: Locator;
     readonly updateTaskButton: Locator;
     readonly tasks: Locator;
+    readonly deleteTaskButton: Locator;
 
     constructor(readonly page: Page) {
         super(page);
@@ -24,6 +25,7 @@ export class TaskManagementPage extends BasePage {
         this.editTaskButton = this.page.getByRole('button', { name: 'Edit' });
         this.updateTaskButton = this.page.getByRole('button', { name: 'Update task' });
         this.tasks = this.page.getByTestId('task-card');
+        this.deleteTaskButton = this.page.getByRole('button', { name: 'Delete' });
     }
 
     async goto(): Promise<void> {
@@ -43,12 +45,7 @@ export class TaskManagementPage extends BasePage {
         await this.createTaskButton.click();
     }
 
-    async updateTask(
-        changes: {
-            newTitle?: string, newDescription?: string, newDueDate?: string,
-            newStatus?: TaskStatus
-        }
-    ): Promise<void> {
+    async updateTask(changes: { newTitle?: string, newDescription?: string, newDueDate?: string, newStatus?: TaskStatus }): Promise<void> {
         await this.editTaskButton.click();
         await this.fillTaskForm(changes.newTitle, changes.newDescription, changes.newDueDate, changes.newStatus);
         await this.updateTaskButton.click();
@@ -62,5 +59,9 @@ export class TaskManagementPage extends BasePage {
 
     searchByTaskStatus(title: string, status: TaskStatus): Locator {
         return this.searchTaskByTitle(title).getByText(status);
+    }
+
+    async deleteTask(): Promise<void> {
+        await this.deleteTaskButton.click();
     }
 }

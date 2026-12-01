@@ -67,4 +67,11 @@ test.describe('task management', () => {
             await expect(pm.onTaskManagementPage().searchByTaskStatus(expectedTaskValues.title, expectedTaskValues.status)).toBeVisible();
         });
     }
+
+    test('should successfully delete an existing task', async ({ pm, taskInStorage }) => {
+        await pm.onTaskManagementPage().deleteTask();
+
+        await expect(pm.onTaskManagementPage().searchByText('Task deleted')).toBeVisible();
+        await expect(pm.onTaskManagementPage().searchByText(tasks[0].title)).toBeHidden();
+    });
 });
