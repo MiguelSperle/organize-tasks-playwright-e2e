@@ -19,6 +19,14 @@ test.describe('task management', () => {
         await expect(pm.onTaskManagementPage().searchByText(tasks[0].title)).toBeVisible();
     });
 
+    test('should display an error when trying to create a task without a title', async ({ pm }) => {
+        await pm.onTaskManagementPage().createTask(
+            '', tasks[0].description, tasks[0].dueDate, tasks[0].status
+        );
+
+        await expect(pm.onTaskManagementPage().searchByText('Title is required')).toBeVisible();
+    });
+
     test('should successfully update an existing task completely', async ({ pm, tasksInStorage }) => {
         const taskUpdateValues: {
             newTitle: string; newDescription: string; newDueDate: string; newStatus: TaskStatus
@@ -75,6 +83,12 @@ test.describe('task management', () => {
             await expect(pm.onTaskManagementPage().searchByTaskStatus(expectedTaskValues.title, expectedTaskValues.status)).toBeVisible();
         });
     }
+
+    test('should display an error when trying to update a task with an empty title', async ({ pm, tasksInStorage }) => {
+        await pm.onTaskManagementPage().updateTask(tasks[0].title, { newTitle: '' });
+
+        await expect(pm.onTaskManagementPage().searchByText('Title is required')).toBeVisible();
+    });
 
     test('should successfully delete an existing task', async ({ pm, tasksInStorage }) => {
         await pm.onTaskManagementPage().deleteTask(tasks[0].title);

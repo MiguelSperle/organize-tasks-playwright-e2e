@@ -48,10 +48,10 @@ export class TaskManagementPage extends BasePage {
     }
 
     async updateTask(
-        title: string,
+        currentTitle: string,
         changes: { newTitle?: string, newDescription?: string, newDueDate?: string, newStatus?: TaskStatus }
     ): Promise<void> {
-        await this.editTaskButton(title).click();
+        await this.editTaskButton(currentTitle).click();
         await this.fillTaskForm(changes.newTitle, changes.newDescription, changes.newDueDate, changes.newStatus);
         await this.updateTaskButton.click();
     }
