@@ -7,13 +7,11 @@ export class TaskManagementPage extends BasePage {
     readonly titleInput: Locator;
     readonly descriptionInput: Locator;
     readonly dueDateInput: Locator;
-    readonly statusDropdown: Locator;
+    readonly statusDropdownMenu: Locator;
     readonly createTaskButton: Locator;
-    readonly editTaskButton: Locator;
     readonly updateTaskButton: Locator;
     readonly tasks: Locator;
-    readonly deleteTaskButton: Locator;
-    readonly statusBadgeButton: Locator;
+    readonly statusDropdownMenuFilter: Locator;
 
     constructor(readonly page: Page) {
         super(page);
@@ -21,13 +19,11 @@ export class TaskManagementPage extends BasePage {
         this.titleInput = this.page.getByLabel('Title');
         this.descriptionInput = this.page.getByLabel('Description');
         this.dueDateInput = this.page.getByLabel('Due date');
-        this.statusDropdown = this.page.getByLabel('Status', { exact: true });
+        this.statusDropdownMenu = this.page.getByLabel('Status', { exact: true });
         this.createTaskButton = this.page.getByRole('button', { name: 'Create task' });
-        this.editTaskButton = this.page.getByRole('button', { name: 'Edit' });
         this.updateTaskButton = this.page.getByRole('button', { name: 'Update task' });
         this.tasks = this.page.getByTestId('task-card');
-        this.deleteTaskButton = this.page.getByRole('button', { name: 'Delete' });
-        this.statusBadgeButton = this.page.getByRole('button', { name: 'Pending' });
+        this.statusDropdownMenuFilter = this.page.getByLabel('Filter by status');
     }
 
     async goto(): Promise<void> {
@@ -38,7 +34,7 @@ export class TaskManagementPage extends BasePage {
         if (title !== undefined) await this.titleInput.fill(title);
         if (description !== undefined) await this.descriptionInput.fill(description);
         if (dueDate !== undefined) await this.dueDateInput.fill(dueDate);
-        if (status !== undefined) await this.statusDropdown.selectOption(status);
+        if (status !== undefined) await this.statusDropdownMenu.selectOption(status);
     }
 
     async createTask(title: string, description: string, dueDate: string, status: TaskStatus): Promise<void> {
@@ -47,8 +43,15 @@ export class TaskManagementPage extends BasePage {
         await this.createTaskButton.click();
     }
 
-    async updateTask(changes: { newTitle?: string, newDescription?: string, newDueDate?: string, newStatus?: TaskStatus }): Promise<void> {
-        await this.editTaskButton.click();
+    editTaskButton(title: string): Locator {
+        return this.searchTaskByTitle(title).getByRole('button', { name: 'Edit' });
+    }
+
+    async updateTask(
+        title: string,
+        changes: { newTitle?: string, newDescription?: string, newDueDate?: string, newStatus?: TaskStatus }
+    ): Promise<void> {
+        await this.editTaskButton(title).click();
         await this.fillTaskForm(changes.newTitle, changes.newDescription, changes.newDueDate, changes.newStatus);
         await this.updateTaskButton.click();
     }
@@ -63,11 +66,23 @@ export class TaskManagementPage extends BasePage {
         return this.searchTaskByTitle(title).getByText(status);
     }
 
-    async deleteTask(): Promise<void> {
-        await this.deleteTaskButton.click();
+    deleteTaskButton(title: string): Locator {
+        return this.searchTaskByTitle(title).getByRole('button', { name: 'Delete' });
     }
 
-    async updateTaskStatus(): Promise<void> {
-        await this.statusBadgeButton.click();
+    async deleteTask(title: string): Promise<void> {
+        await this.deleteTaskButton(title).click();
+    }
+
+    statusBadgeButton(title: string): Locator {
+        return this.searchTaskByTitle(title).getByRole('button', { name: 'Pending' });
+    }
+
+    async updateTaskStatus(title: string): Promise<void> {
+        await this.statusBadgeButton(title).click();
+    }
+
+    async filterTasksByStatus(option: 'All' | TaskStatus): Promise<void> {
+        await this.statusDropdownMenuFilter.selectOption(option);
     }
 }

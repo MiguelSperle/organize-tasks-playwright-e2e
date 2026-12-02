@@ -19,7 +19,7 @@ test.describe('task management', () => {
         await expect(pm.onTaskManagementPage().searchByText(tasks[0].title)).toBeVisible();
     });
 
-    test('should successfully update an existing task completely', async ({ pm, taskInStorage }) => {
+    test('should successfully update an existing task completely', async ({ pm, tasksInStorage }) => {
         const taskUpdateValues: {
             newTitle: string; newDescription: string; newDueDate: string; newStatus: TaskStatus
         } = {
@@ -29,7 +29,7 @@ test.describe('task management', () => {
             newStatus: 'In progress'
         };
 
-        await pm.onTaskManagementPage().updateTask({
+        await pm.onTaskManagementPage().updateTask(tasks[0].title, {
             newTitle: taskUpdateValues.newTitle,
             newDescription: taskUpdateValues.newDescription,
             newDueDate: taskUpdateValues.newDueDate,
@@ -56,7 +56,7 @@ test.describe('task management', () => {
         ];
 
     for (const { field, changes } of singleFieldUpdates) {
-        test(`should successfully update only the ${field} and keep the other form fields intact`, async ({ pm, taskInStorage }) => {
+        test(`should successfully update only the ${field} and keep the other form fields intact`, async ({ pm, tasksInStorage }) => {
             const expectedTaskValues: {
                 title: string; description: string; dueDate: string; status: TaskStatus
             } = {
@@ -66,7 +66,7 @@ test.describe('task management', () => {
                 status: 'newStatus' in changes ? changes.newStatus : tasks[0].status,
             };
 
-            await pm.onTaskManagementPage().updateTask(changes);
+            await pm.onTaskManagementPage().updateTask(tasks[0].title, changes);
 
             await expect(pm.onTaskManagementPage().searchByText('Task updated')).toBeVisible();
             await expect(pm.onTaskManagementPage().searchByText(expectedTaskValues.title)).toBeVisible();
@@ -76,15 +76,15 @@ test.describe('task management', () => {
         });
     }
 
-    test('should successfully delete an existing task', async ({ pm, taskInStorage }) => {
-        await pm.onTaskManagementPage().deleteTask();
+    test('should successfully delete an existing task', async ({ pm, tasksInStorage }) => {
+        await pm.onTaskManagementPage().deleteTask(tasks[0].title);
 
         await expect(pm.onTaskManagementPage().searchByText('Task deleted')).toBeVisible();
         await expect(pm.onTaskManagementPage().searchByText(tasks[0].title)).toBeHidden();
     });
 
-    test('should successfully update the task status when clicking the status badge button', async ({ pm, taskInStorage }) => {
-        await pm.onTaskManagementPage().updateTaskStatus();
+    test('should successfully update the task status when clicking the status badge button', async ({ pm, tasksInStorage }) => {
+        await pm.onTaskManagementPage().updateTaskStatus(tasks[0].title);
 
         await expect(pm.onTaskManagementPage().searchByText('Task status updated')).toBeVisible();
         await expect(pm.onTaskManagementPage().searchByTaskStatus(tasks[0].title, 'In progress')).toBeVisible();

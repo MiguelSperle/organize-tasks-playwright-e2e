@@ -15,7 +15,7 @@ import { tasks } from '../data/tasks';
 
 type TestFixtures = {
     pm: PageManager;
-    taskInStorage: void;
+    tasksInStorage: void;
 };
 
 export const test = base.extend<TestFixtures>({
@@ -23,10 +23,10 @@ export const test = base.extend<TestFixtures>({
         await use(new PageManager(page));
     },
 
-    taskInStorage: async ({ page }, use) => {
-        await page.evaluate((task) => {
-            window.localStorage.setItem('tasks', JSON.stringify([task]));
-        }, tasks[0]);
+    tasksInStorage: async ({ page }, use) => {
+        await page.evaluate((tasks) => {
+            window.localStorage.setItem('tasks', JSON.stringify(tasks));
+        }, tasks);
 
         await page.reload({ waitUntil: 'load' });
 
