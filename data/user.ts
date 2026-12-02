@@ -8,7 +8,7 @@ type User = {
     };
     profile: {
         name: string;
-    }
+    };
 };
 
 export const user: User = {

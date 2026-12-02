@@ -13,6 +13,7 @@ export class TaskManagementPage extends BasePage {
     readonly updateTaskButton: Locator;
     readonly tasks: Locator;
     readonly deleteTaskButton: Locator;
+    readonly statusBadgeButton: Locator;
 
     constructor(readonly page: Page) {
         super(page);
@@ -26,6 +27,7 @@ export class TaskManagementPage extends BasePage {
         this.updateTaskButton = this.page.getByRole('button', { name: 'Update task' });
         this.tasks = this.page.getByTestId('task-card');
         this.deleteTaskButton = this.page.getByRole('button', { name: 'Delete' });
+        this.statusBadgeButton = this.page.getByRole('button', { name: 'Pending' });
     }
 
     async goto(): Promise<void> {
@@ -63,5 +65,9 @@ export class TaskManagementPage extends BasePage {
 
     async deleteTask(): Promise<void> {
         await this.deleteTaskButton.click();
+    }
+
+    async updateTaskStatus(): Promise<void> {
+        await this.statusBadgeButton.click();
     }
 }

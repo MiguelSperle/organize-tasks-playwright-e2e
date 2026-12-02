@@ -1,6 +1,5 @@
 import { test, expect } from '../fixtures';
 import { user } from '../data/user';
-import type * as AT from '../types/authentication.types';
 
 test.describe('authentication', () => {
     test.beforeEach(async ({ pm }) => {
@@ -22,11 +21,13 @@ test.describe('authentication', () => {
         });
     }
 
-    const emptyAuthenticationFields: AT.EmptyAuthenticationField[] = [
-        { scenario: 'all empty fields', identifier: '', password: '', message: 'Please fill in the fields' },
-        { scenario: 'an empty identifier field', identifier: '', password: user.credentials.password, message: 'Enter your email or username' },
-        { scenario: 'an empty password field', identifier: user.credentials.identifiers.email, password: '', message: 'Enter a password' },
-    ];
+    const emptyAuthenticationFields: {
+        scenario: string; identifier: string; password: string; message: string
+    }[] = [
+            { scenario: 'all empty fields', identifier: '', password: '', message: 'Please fill in the fields' },
+            { scenario: 'an empty identifier field', identifier: '', password: user.credentials.password, message: 'Enter your email or username' },
+            { scenario: 'an empty password field', identifier: user.credentials.identifiers.email, password: '', message: 'Enter a password' },
+        ];
 
     for (const { scenario, identifier, password, message } of emptyAuthenticationFields) {
         test(`should display an error when authentication has ${scenario}`, async ({ pm }) => {
@@ -36,11 +37,13 @@ test.describe('authentication', () => {
         });
     }
 
-    const incorrectAuthenticationCredentials: AT.AuthenticationCredentialsWithScenario[] = [
-        { scenario: 'an incorrect password', identifier: user.credentials.identifiers.email, password: 'incorrect_password' },
-        { scenario: 'an incorrect identifier', identifier: 'incorrect_identifier', password: user.credentials.password },
-        { scenario: 'an incorrect identifier and password', identifier: 'incorrect_identifier', password: 'incorrect_password' }
-    ];
+    const incorrectAuthenticationCredentials: {
+        scenario: string; identifier: string; password: string
+    }[] = [
+            { scenario: 'an incorrect password', identifier: user.credentials.identifiers.email, password: 'incorrect_password' },
+            { scenario: 'an incorrect identifier', identifier: 'incorrect_identifier', password: user.credentials.password },
+            { scenario: 'an incorrect identifier and password', identifier: 'incorrect_identifier', password: 'incorrect_password' }
+        ];
 
     for (const { scenario, identifier, password } of incorrectAuthenticationCredentials) {
         test(`should display an error when authentication has ${scenario}`, async ({ pm }) => {

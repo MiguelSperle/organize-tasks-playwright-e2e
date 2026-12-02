@@ -1,6 +1,5 @@
 import { test, expect } from '../fixtures';
 import { user } from '../data/user';
-import type * as RT from '../types/registration.types';
 
 test.describe('registration', () => {
     test.beforeEach(async ({ pm }) => {
@@ -16,48 +15,54 @@ test.describe('registration', () => {
         await expect(pm.onRegistrationPage().searchByText('Registered successfully')).toBeVisible();
     });
 
-    const emptyRegistrationFields: RT.EmptyRegistrationField[] = [
-        {
-            scenario: 'all empty fields',
-            name: '', username: '', email: '', password: '',
-            message: 'Please fill in the fields'
-        },
-        {
-            scenario: 'an empty name field',
-            name: '',
-            username: user.credentials.identifiers.username,
-            email: user.credentials.identifiers.email,
-            password: user.credentials.password,
-            message: 'Enter your name'
-        },
+    const emptyRegistrationFields: {
+        scenario: string; name: string; username: string;
+        email: string; password: string; message: string;
+    }[] = [
+            {
+                scenario: 'all empty fields',
+                name: '', 
+                username: '', 
+                email: '', 
+                password: '',
+                message: 'Please fill in the fields'
+            },
+            {
+                scenario: 'an empty name field',
+                name: '',
+                username: user.credentials.identifiers.username,
+                email: user.credentials.identifiers.email,
+                password: user.credentials.password,
+                message: 'Enter your name'
+            },
 
-        {
-            scenario: 'an empty username field',
-            name: user.profile.name,
-            username: '',
-            email: user.credentials.identifiers.email,
-            password: user.credentials.password,
-            message: 'Enter your username'
-        },
+            {
+                scenario: 'an empty username field',
+                name: user.profile.name,
+                username: '',
+                email: user.credentials.identifiers.email,
+                password: user.credentials.password,
+                message: 'Enter your username'
+            },
 
-        {
-            scenario: 'an empty email field',
-            name: user.profile.name,
-            username: user.credentials.identifiers.username,
-            email: '',
-            password: user.credentials.password,
-            message: 'Enter your email'
-        },
+            {
+                scenario: 'an empty email field',
+                name: user.profile.name,
+                username: user.credentials.identifiers.username,
+                email: '',
+                password: user.credentials.password,
+                message: 'Enter your email'
+            },
 
-        {
-            scenario: 'an empty password field',
-            name: user.profile.name,
-            username: user.credentials.identifiers.username,
-            email: user.credentials.identifiers.email,
-            password: '',
-            message: 'Enter a password'
-        }
-    ];
+            {
+                scenario: 'an empty password field',
+                name: user.profile.name,
+                username: user.credentials.identifiers.username,
+                email: user.credentials.identifiers.email,
+                password: '',
+                message: 'Enter a password'
+            }
+        ];
 
     for (const { scenario, name, username, email, password, message } of emptyRegistrationFields) {
         test(`should display an error when registration has ${scenario}`, async ({ pm }) => {

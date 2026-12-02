@@ -1,8 +1,7 @@
 import { test, expect } from '../fixtures';
 import { AUTH_STATE_PATH } from '../constants';
-import { tasks } from '../data/tasks';
+import { tasks, TaskStatus } from '../data/tasks';
 import { formatDate } from '../utils/date';
-import type * as TMT from '../types/task-management.types';
 
 test.use({ storageState: AUTH_STATE_PATH });
 
@@ -21,7 +20,9 @@ test.describe('task management', () => {
     });
 
     test('should successfully update an existing task completely', async ({ pm, taskInStorage }) => {
-        const taskUpdateValues: TMT.TaskUpdateValues = {
+        const taskUpdateValues: {
+            newTitle: string; newDescription: string; newDueDate: string; newStatus: TaskStatus
+        } = {
             newTitle: 'Write Portuguese Abstract',
             newDescription: 'Create a 200-word summary in Portuguese',
             newDueDate: '2027-03-03',
@@ -42,20 +43,27 @@ test.describe('task management', () => {
         await expect(pm.onTaskManagementPage().searchByTaskStatus(taskUpdateValues.newTitle, taskUpdateValues.newStatus)).toBeVisible();
     });
 
-    const singleFieldUpdates: TMT.SingleFieldTaskUpdate[] = [
-        { field: 'title', changes: { newTitle: 'Write English Abstract Content' } },
-        { field: 'description', changes: { newDescription: 'Create a 100-word summary in English' } },
-        { field: 'dueDate', changes: { newDueDate: '2027-01-15' } },
-        { field: 'status', changes: { newStatus: 'Completed' } },
-    ];
+    const singleFieldUpdates: (
+        | { field: 'title'; changes: { newTitle: string } }
+        | { field: 'description'; changes: { newDescription: string } }
+        | { field: 'dueDate'; changes: { newDueDate: string } }
+        | { field: 'status'; changes: { newStatus: TaskStatus } }
+    )[] = [
+            { field: 'title', changes: { newTitle: 'Write English Abstract Content' } },
+            { field: 'description', changes: { newDescription: 'Create a 100-word summary in English' } },
+            { field: 'dueDate', changes: { newDueDate: '2027-01-15' } },
+            { field: 'status', changes: { newStatus: 'Completed' } },
+        ];
 
     for (const { field, changes } of singleFieldUpdates) {
-        test(`should successfully update only the ${field} and preserves the other fields`, async ({ pm, taskInStorage }) => {
-            const expectedTaskValues: TMT.ExpectedTaskValues = {
-                title: changes.newTitle ?? tasks[0].title,
-                description: changes.newDescription ?? tasks[0].description,
-                dueDate: changes.newDueDate ?? tasks[0].dueDate,
-                status: changes.newStatus ?? tasks[0].status,
+        test(`should successfully update only the ${field} and keep the other form fields intact`, async ({ pm, taskInStorage }) => {
+            const expectedTaskValues: {
+                title: string; description: string; dueDate: string; status: TaskStatus
+            } = {
+                title: 'newTitle' in changes ? changes.newTitle : tasks[0].title,
+                description: 'newDescription' in changes ? changes.newDescription : tasks[0].description,
+                dueDate: 'newDueDate' in changes ? changes.newDueDate : tasks[0].dueDate,
+                status: 'newStatus' in changes ? changes.newStatus : tasks[0].status,
             };
 
             await pm.onTaskManagementPage().updateTask(changes);
@@ -73,5 +81,12 @@ test.describe('task management', () => {
 
         await expect(pm.onTaskManagementPage().searchByText('Task deleted')).toBeVisible();
         await expect(pm.onTaskManagementPage().searchByText(tasks[0].title)).toBeHidden();
+    });
+
+    test('should successfully update the task status when clicking the status badge button', async ({ pm, taskInStorage }) => {
+        await pm.onTaskManagementPage().updateTaskStatus();
+
+        await expect(pm.onTaskManagementPage().searchByText('Task status updated')).toBeVisible();
+        await expect(pm.onTaskManagementPage().searchByTaskStatus(tasks[0].title, 'In progress')).toBeVisible();
     });
 });
