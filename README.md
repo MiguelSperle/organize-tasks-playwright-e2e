@@ -126,7 +126,7 @@ A classe `PageManager` (`pages/manager/page-manager.ts`) cria e disponibiliza to
 As fixtures em `fixtures/index.ts` estendem o `test` do Playwright com recursos prontos para uso nos testes, como:
 
 - `pm`: o Page Manager;
-- `tasksInStorage`: armazena tarefas no LocalStorage para os testes que precisam de dados prévios;
+- `tasksInStorage`: armazena as tarefas no LocalStorage para os testes que precisam de dados prévios;
 
 Nos arquivos de teste, importe `test` e `expect` das fixtures, em vez de importá-los diretamente de `@playwright/test`.
 
