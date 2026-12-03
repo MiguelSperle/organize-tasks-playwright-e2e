@@ -21,9 +21,9 @@ test.describe('registration', () => {
     }[] = [
             {
                 scenario: 'all empty fields',
-                name: '', 
-                username: '', 
-                email: '', 
+                name: '',
+                username: '',
+                email: '',
                 password: '',
                 message: 'Please fill in the fields'
             },

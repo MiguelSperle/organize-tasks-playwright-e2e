@@ -27,7 +27,7 @@ test.describe('task management', () => {
         await expect(pm.onTaskManagementPage().searchByText('Title is required')).toBeVisible();
     });
 
-    test('should successfully update an existing task completely', async ({ pm, tasksInStorage }) => {
+    test('should successfully update an existing task completely', { tag: '@smoke' }, async ({ pm, tasksInStorage }) => {
         const taskUpdateValues: {
             newTitle: string; newDescription: string; newDueDate: string; newStatus: TaskStatus
         } = {
@@ -64,7 +64,7 @@ test.describe('task management', () => {
         ];
 
     for (const { field, changes } of singleFieldUpdates) {
-        test(`should successfully update only the ${field} and keep the other form fields intact`, async ({ pm, tasksInStorage }) => {
+        test(`should successfully update only the ${field} and keep the other form fields intact`, { tag: '@smoke' }, async ({ pm, tasksInStorage }) => {
             const expectedTaskValues: {
                 title: string; description: string; dueDate: string; status: TaskStatus
             } = {
@@ -90,7 +90,7 @@ test.describe('task management', () => {
         await expect(pm.onTaskManagementPage().searchByText('Title is required')).toBeVisible();
     });
 
-    test('should successfully delete an existing task', async ({ pm, tasksInStorage }) => {
+    test('should successfully delete an existing task', { tag: '@smoke' }, async ({ pm, tasksInStorage }) => {
         await pm.onTaskManagementPage().deleteTask(tasks[0].title);
 
         await expect(pm.onTaskManagementPage().searchByText('Task deleted')).toBeVisible();
