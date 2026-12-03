@@ -58,7 +58,7 @@ test.describe('authentication', () => {
     test.describe('logout', () => {
         test.use({ storageState: AUTH_STATE_PATH });
 
-        test('should end the session when logging out', { tag: '@smoke' }, async ({ pm, page }) => {
+        test('should successfully end the session when logging out', { tag: '@smoke' }, async ({ pm, page }) => {
             await pm.onTaskManagementPage().goto();
 
             await pm.onTaskManagementPage().logout();

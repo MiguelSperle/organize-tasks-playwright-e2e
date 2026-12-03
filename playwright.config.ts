@@ -9,7 +9,7 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,   /* Opt out of parallel tests on CI. */
   reporter: 'html',
   use: {
-    baseURL: process.env.BASE_URL,
+    baseURL: 'https://organize-tasks-one-delta.vercel.app',
     trace: 'on-first-retry'
   },
   projects: [
