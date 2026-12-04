@@ -1,4 +1,4 @@
-name: Playwright Tests
+name: Playwright E2E Tests
 
 on:
   push:
@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: playwright-tests-${{ github.event_name }}-${{ github.ref }}
+  group: playwright-e2e-tests-${{ github.event_name }}-${{ github.ref }}
   # Cancela execuções antigas do workflow para dar lugar à nova execução, apenas em pull requests
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
