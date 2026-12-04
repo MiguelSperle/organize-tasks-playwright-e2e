@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  BASE_URL: ${{ vars.WEBSITE_BASE_URL }}
+  WEBSITE_BASE_URL: ${{ vars.WEBSITE_BASE_URL }}
 
 jobs:
   full:
