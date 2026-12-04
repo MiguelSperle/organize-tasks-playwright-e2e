@@ -64,7 +64,7 @@ test.describe('task management', () => {
         ];
 
     for (const { field, changes } of singleFieldUpdates) {
-        test(`should successfully update only the ${field} and keep the other form fields intact`, { tag: '@smoke' }, async ({ pm, tasksInStorage }) => {
+        test(`should successfully update only the ${field} and keep the other fields intact`, { tag: '@smoke' }, async ({ pm, tasksInStorage }) => {
             const expectedTaskValues: {
                 title: string; description: string; dueDate: string; status: TaskStatus
             } = {
