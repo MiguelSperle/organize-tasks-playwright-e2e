@@ -2,7 +2,7 @@ import { test, expect } from '../fixtures';
 import { user } from '../data/user';
 import { Cookie } from '@playwright/test';
 
-test.describe('authentication', () => {
+test.describe('E2E Tests - Authentication', () => {
     test.beforeEach(async ({ pm }) => {
         await pm.onAuthenticationPage().goto();
     });

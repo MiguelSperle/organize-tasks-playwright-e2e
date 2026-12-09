@@ -1,7 +1,7 @@
 import { test, expect } from '../fixtures';
 import { user } from '../data/user';
 
-test.describe('registration', () => {
+test.describe('E2E Tests - Registration', () => {
     test.beforeEach(async ({ pm }) => {
         await pm.onRegistrationPage().goto();
     });
