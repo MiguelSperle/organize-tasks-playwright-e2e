@@ -26,13 +26,13 @@ test.describe('authentication', () => {
     const emptyAuthenticationFields: {
         scenario: string; identifier: string; password: string; message: string
     }[] = [
-            { scenario: 'all empty fields', identifier: '', password: '', message: 'Please fill in the fields' },
-            { scenario: 'an empty identifier field', identifier: '', password: user.credentials.password, message: 'Enter your email or username' },
-            { scenario: 'an empty password field', identifier: user.credentials.identifiers.email, password: '', message: 'Enter a password' },
+            { scenario: 'all fields are empty', identifier: '', password: '', message: 'Please fill in the fields' },
+            { scenario: 'the identifier field is empty', identifier: '', password: user.credentials.password, message: 'Enter your email or username' },
+            { scenario: 'the password field is empty', identifier: user.credentials.identifiers.email, password: '', message: 'Enter a password' },
         ];
 
     for (const { scenario, identifier, password, message } of emptyAuthenticationFields) {
-        test(`should display an error when authentication has ${scenario}`, async ({ pm }) => {
+        test(`should display an error when trying to authenticate the user when ${scenario}`, async ({ pm }) => {
             await pm.onAuthenticationPage().authenticateUser(identifier, password);
 
             await expect(pm.onAuthenticationPage().searchByText(message)).toBeVisible();
@@ -48,7 +48,7 @@ test.describe('authentication', () => {
         ];
 
     for (const { scenario, identifier, password } of incorrectAuthenticationCredentials) {
-        test(`should display an error when authentication has ${scenario}`, async ({ pm }) => {
+        test(`should display an error when trying to authenticate the user with ${scenario}`, async ({ pm }) => {
             await pm.onAuthenticationPage().authenticateUser(identifier, password);
 
             await expect(pm.onAuthenticationPage().searchByText('Incorrect credentials')).toBeVisible();

@@ -20,7 +20,7 @@ test.describe('registration', () => {
         email: string; password: string; message: string;
     }[] = [
             {
-                scenario: 'all empty fields',
+                scenario: 'all fields are empty',
                 name: '',
                 username: '',
                 email: '',
@@ -28,7 +28,7 @@ test.describe('registration', () => {
                 message: 'Please fill in the fields'
             },
             {
-                scenario: 'an empty name field',
+                scenario: 'the name field is empty',
                 name: '',
                 username: user.credentials.identifiers.username,
                 email: user.credentials.identifiers.email,
@@ -37,7 +37,7 @@ test.describe('registration', () => {
             },
 
             {
-                scenario: 'an empty username field',
+                scenario: 'the username field is empty',
                 name: user.profile.name,
                 username: '',
                 email: user.credentials.identifiers.email,
@@ -46,7 +46,7 @@ test.describe('registration', () => {
             },
 
             {
-                scenario: 'an empty email field',
+                scenario: 'the email field is empty',
                 name: user.profile.name,
                 username: user.credentials.identifiers.username,
                 email: '',
@@ -55,7 +55,7 @@ test.describe('registration', () => {
             },
 
             {
-                scenario: 'an empty password field',
+                scenario: 'the password field is empty',
                 name: user.profile.name,
                 username: user.credentials.identifiers.username,
                 email: user.credentials.identifiers.email,
@@ -65,14 +65,14 @@ test.describe('registration', () => {
         ];
 
     for (const { scenario, name, username, email, password, message } of emptyRegistrationFields) {
-        test(`should display an error when registration has ${scenario}`, async ({ pm }) => {
+        test(`should display an error when trying to register the user when ${scenario}`, async ({ pm }) => {
             await pm.onRegistrationPage().registerUser(name, username, email, password);
 
             await expect(pm.onRegistrationPage().searchByText(message)).toBeVisible();
         });
     }
 
-    test('should display an error when registration has an invalid email', async ({ pm }) => {
+    test('should display an error when trying to register the user with an invalid email', async ({ pm }) => {
         await pm.onRegistrationPage().registerUser(
             user.profile.name, user.credentials.identifiers.username,
             'invalid_email', user.credentials.password
@@ -81,7 +81,7 @@ test.describe('registration', () => {
         await expect(pm.onRegistrationPage().searchByText('Enter a valid email address')).toBeVisible();
     });
 
-    test('should display an error when registration has a password shorter than 8 characters', async ({ pm }) => {
+    test('should display an error when trying to register the user with a password shorter than 8 characters', async ({ pm }) => {
         await pm.onRegistrationPage().registerUser(
             user.profile.name, user.credentials.identifiers.username,
             user.credentials.identifiers.email, '1234567'
@@ -90,7 +90,7 @@ test.describe('registration', () => {
         await expect(pm.onRegistrationPage().searchByText('Use a password with at least 8 characters')).toBeVisible();
     });
 
-    test('should display an error when registration data differs from the accepted user data', async ({ pm }) => {
+    test('should display an error when trying to register the user with data different from the accepted data', async ({ pm }) => {
         await pm.onRegistrationPage().registerUser(
             'Some Different Name', 'some.different.username',
             'somedifferentemail@gmail.com', 'somedifferentpassword'
