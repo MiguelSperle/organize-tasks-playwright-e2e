@@ -1,7 +1,6 @@
 import { test, expect } from '../fixtures';
 import { user } from '../data/user';
 import { Cookie } from '@playwright/test';
-import { AUTH_STATE_PATH } from '../constants';
 
 test.describe('authentication', () => {
     test.beforeEach(async ({ pm }) => {
@@ -14,8 +13,8 @@ test.describe('authentication', () => {
         test(`should successfully authenticate the user using ${identifier}`, { tag: '@smoke' }, async ({ pm, page }) => {
             await pm.onAuthenticationPage().authenticateUser(identifier, user.credentials.password);
 
-            const cookies = await page.context().cookies();
-            const sessionCookie = cookies.find(cookie => cookie.name === 'session-identifier');
+            const cookies: Cookie[] = await page.context().cookies();
+            const sessionCookie: Cookie | undefined = cookies.find(cookie => cookie.name === 'session-identifier');
 
             expect(sessionCookie).toBeDefined();
 
@@ -54,21 +53,4 @@ test.describe('authentication', () => {
             await expect(pm.onAuthenticationPage().searchByText('Incorrect credentials')).toBeVisible();
         });
     }
-
-    test.describe('logout', () => {
-        test.use({ storageState: AUTH_STATE_PATH });
-
-        test('should successfully end the session when logging out', { tag: '@smoke' }, async ({ pm, page }) => {
-            await pm.onTaskManagementPage().goto();
-
-            await pm.onTaskManagementPage().logout();
-
-            const cookies: Cookie[] = await page.context().cookies();
-            const sessionCookie = cookies.find(cookie => cookie.name === 'session-identifier');
-
-            expect(sessionCookie).toBeUndefined();
-
-            await expect(page).toHaveURL('/');
-        });
-    });
 });

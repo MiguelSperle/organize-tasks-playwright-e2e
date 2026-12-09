@@ -12,7 +12,6 @@ export class TaskManagementPage extends BasePage {
     readonly updateTaskButton: Locator;
     readonly tasks: Locator;
     readonly statusDropdownMenuFilter: Locator;
-    readonly logoutButton: Locator;
 
     constructor(readonly page: Page) {
         super(page);
@@ -25,7 +24,6 @@ export class TaskManagementPage extends BasePage {
         this.updateTaskButton = this.page.getByRole('button', { name: 'Update task' });
         this.tasks = this.page.getByTestId('task-card');
         this.statusDropdownMenuFilter = this.page.getByLabel('Filter by status');
-        this.logoutButton = this.page.getByRole('button', { name: 'Log out' });
     }
 
     async goto(): Promise<void> {
@@ -86,9 +84,5 @@ export class TaskManagementPage extends BasePage {
 
     async filterTasksByStatus(option: 'All' | TaskStatus): Promise<void> {
         await this.statusDropdownMenuFilter.selectOption(option);
-    }
-
-    async logout(): Promise<void> {
-        await this.logoutButton.click();
     }
 }
