@@ -1,7 +1,7 @@
 import { Page, Locator } from '@playwright/test';
 
-export class BasePage {
-    constructor(readonly page: Page) { }
+export abstract class BasePage {
+    constructor(protected readonly page: Page) { }
 
     searchByText(text: string): Locator {
         return this.page.getByText(text);

@@ -4,7 +4,7 @@ import { tasks, TaskStatus } from '../data/tasks';
 
 test.use({ storageState: AUTH_STATE_PATH });
 
-test.describe('E2E Tests - Task Filtering', () => {
+test.describe('E2E Tests - Task Filter', () => {
     test.beforeEach(async ({ pm }) => {
         await pm.onTaskManagementPage().goto();
     });

@@ -1,20 +1,25 @@
-import { Page, Locator } from '@playwright/test';
+import { Locator } from '@playwright/test';
 import { BasePage } from './base-page';
 
 export class RegistrationPage extends BasePage {
-    readonly nameInput: Locator;
-    readonly usernameInput: Locator;
-    readonly emailInput: Locator;
-    readonly passwordInput: Locator;
-    readonly registerButton: Locator;
+    get nameInput(): Locator {
+        return this.page.getByLabel('Name', { exact: true });
+    }
 
-    constructor(readonly page: Page) {
-        super(page);
-        this.nameInput = this.page.getByLabel('Name', { exact: true });
-        this.usernameInput = this.page.getByLabel('Username', { exact: true });
-        this.emailInput = this.page.getByLabel('Email', { exact: true });
-        this.passwordInput = this.page.getByLabel('Password');
-        this.registerButton = this.page.getByRole('button', { name: 'Register' });
+    get usernameInput(): Locator {
+        return this.page.getByLabel('Username', { exact: true });
+    }
+
+    get emailInput(): Locator {
+        return this.page.getByLabel('Email', { exact: true });
+    }
+
+    get passwordInput(): Locator {
+        return this.page.getByLabel('Password');
+    }
+
+    get registerButton(): Locator {
+        return this.page.getByRole('button', { name: 'Register' });
     }
 
     async goto(): Promise<void> {

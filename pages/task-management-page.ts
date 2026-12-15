@@ -1,29 +1,42 @@
-import { Locator, Page } from '@playwright/test';
+import { Locator } from '@playwright/test';
 import type { TaskStatus } from '../data/tasks';
 import { BasePage } from './base-page';
 
 export class TaskManagementPage extends BasePage {
-    readonly newTaskButton: Locator;
-    readonly titleInput: Locator;
-    readonly descriptionInput: Locator;
-    readonly dueDateInput: Locator;
-    readonly statusDropdownMenu: Locator;
-    readonly createTaskButton: Locator;
-    readonly updateTaskButton: Locator;
-    readonly tasks: Locator;
-    readonly statusDropdownMenuFilter: Locator;
+    get newTaskButton(): Locator {
+        return this.page.getByRole('button', { name: 'New task' });
+    }
 
-    constructor(readonly page: Page) {
-        super(page);
-        this.newTaskButton = this.page.getByRole('button', { name: 'New task' });
-        this.titleInput = this.page.getByLabel('Title');
-        this.descriptionInput = this.page.getByLabel('Description');
-        this.dueDateInput = this.page.getByLabel('Due date');
-        this.statusDropdownMenu = this.page.getByLabel('Status', { exact: true });
-        this.createTaskButton = this.page.getByRole('button', { name: 'Create task' });
-        this.updateTaskButton = this.page.getByRole('button', { name: 'Update task' });
-        this.tasks = this.page.getByTestId('task-card');
-        this.statusDropdownMenuFilter = this.page.getByLabel('Filter by status');
+    get titleInput(): Locator {
+        return this.page.getByLabel('Title');
+    }
+
+    get descriptionInput(): Locator {
+        return this.page.getByLabel('Description');
+    }
+
+    get dueDateInput(): Locator {
+        return this.page.getByLabel('Due date');
+    }
+
+    get statusDropdownMenu(): Locator {
+        return this.page.getByLabel('Status', { exact: true });
+    }
+
+    get createTaskButton(): Locator {
+        return this.page.getByRole('button', { name: 'Create task' });
+    }
+
+    get updateTaskButton(): Locator {
+        return this.page.getByRole('button', { name: 'Update task' });
+    }
+
+    get tasks(): Locator {
+        return this.page.getByTestId('task-card');
+    }
+
+    get statusDropdownMenuFilter(): Locator {
+        return this.page.getByLabel('Filter by status');
     }
 
     async goto(): Promise<void> {
