@@ -25,7 +25,7 @@ O objetivo deste projeto é validar os principais fluxos do site [Organize Tasks
 
 ## ✅ Pré-requisitos e instalação
 
-**Prerequisites:** [Node.js](https://nodejs.org) (recomenda-se a versão LTS) e npm.
+[Node.js](https://nodejs.org) (recomenda-se a versão LTS) e npm.
 
 ```bash
 # 1. Clone o repositório
@@ -88,11 +88,11 @@ npx playwright show-report
 │   ├── task-management-page.ts
 ├── tests/                    
 │   ├── setup/
-│   │   └── auth.setup.ts       # Autentica uma vez e salva a sessão
-│   ├── authentication.spec.ts
-│   ├── registration.spec.ts
-│   ├── task-filtering.spec.ts
-│   └── task-management.spec.ts
+│   │   └── auth-setup.ts       # Autentica uma vez e salva a sessão
+│   ├── authentication-spec.ts
+│   ├── registration-spec.ts
+│   ├── task-filter-spec.ts
+│   └── task-management-spec.ts
 ├── utils/  
 │   └── date.ts                 # Funções auxiliares para manipulação de datas
 ├── .gitignore                  # Arquivos e pastas ignorados pelo Git
@@ -148,9 +148,9 @@ O arquivo `user.json` é gerado automaticamente e não deve ser editado manualme
 
 ## 📐 Convenções
 
-- **Specs:** recebem nomes relacionados ao assunto do teste e ficam em `tests/` (por exemplo, `authentication.spec.ts`).
+- **Specs:** recebem nomes relacionados ao assunto do teste e ficam em `tests/` (por exemplo, `authentication-spec.ts`).
 - **Page Objects:** recebem o nome da página seguido de `-page` e ficam em `pages/` (por exemplo, `registration-page.ts`).
-- **Títulos dos testes:** descrevem o comportamento esperado e são escritos em inglês (por exemplo, `should successfully end the session when logging out`).
+- **Títulos dos testes:** descrevem o comportamento esperado e são escritos em inglês (por exemplo, `should successfully register the user`).
 - **Agrupamento:** use `test.describe` para agrupar cenários por contexto ou pelo ponto em que a ação começa.
 - **Verificações:** ficam nos arquivos de teste, nunca nos Page Objects.
 
