@@ -1,8 +1,8 @@
 import { test, expect } from '../fixtures';
-import { AUTH_STATE_PATH } from '../constants';
+import { AUTHENTICATION_STATE_PATH } from '../constants';
 import { tasks, TaskStatus } from '../data/tasks';
 
-test.use({ storageState: AUTH_STATE_PATH });
+test.use({ storageState: AUTHENTICATION_STATE_PATH });
 
 test.describe('E2E Tests - Task Filter', () => {
     test.beforeEach(async ({ pm }) => {

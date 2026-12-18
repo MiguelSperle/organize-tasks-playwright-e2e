@@ -14,15 +14,15 @@ export default defineConfig({
   },
   projects: [
     {
-      name: 'auth-setup',
-      testMatch: '**/auth-setup.ts'
+      name: 'authentication-setup',
+      testMatch: '**/authentication-setup.ts'
     },
 
     {
       name: 'chromium',
       testMatch: '**/*-spec.ts',
       use: { ...devices['Desktop Chrome'] },
-      dependencies: ['auth-setup']
+      dependencies: ['authentication-setup']
     }
   ]
 });
