@@ -48,10 +48,10 @@ npx playwright install
 npx playwright test
 
 # Executa um arquivo específico
-npx playwright test tests/file-name.spec.ts
+npx playwright test tests/authentication-spec.ts
 
 # Executa testes pelo título
-npx playwright test -g "specific test title"
+npx playwright test -g "should successfully delete an existing task"
 
 # Executa com o modo de interface do Playwright
 npx playwright test --ui
@@ -140,7 +140,7 @@ As constantes em `constants/index.ts` armazenam valores compartilhados entre os 
 
 ### Reutilização da autenticação
 
-O arquivo `tests/setup/auth.setup.ts` realiza a autenticação uma vez e salva a sessão em `playwright/.auth/user.json`. Os demais testes reutilizam essa sessão e começam já autenticados, o que torna a execução mais rápida.
+O arquivo `tests/setup/auth-setup.ts` realiza a autenticação uma vez e salva a sessão em `playwright/.auth/user.json`. Os demais testes reutilizam essa sessão e começam já autenticados, o que torna a execução mais rápida.
 
 O arquivo `user.json` é gerado automaticamente e não deve ser editado manualmente. Ele não é enviado para o repositório do GitHub, ao invés disso, é criado apenas localmente, durante a execução dos testes.
 
