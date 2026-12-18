@@ -63,6 +63,8 @@ npx playwright test --headed
 npx playwright show-report
 ```
 
+> 📝 Os arquivos de teste foram configurados para terminar em `-spec.ts`. Qualquer nomeação que seja diferente será ignorada pela configuração atual do Playwright.
+
 ---
 
 ## 🗂 Estrutura do projeto
@@ -71,36 +73,36 @@ npx playwright show-report
 .
 ├── .github/
 │   └── workflows/
-│       └── playwright.yml      # Fluxo de CI do GitHub Actions
+│       └── playwright.yml
 ├── constants
 │   └── index.ts
-├── data/                       # Dados de teste
+├── data/                   
 │   ├── tasks.ts
 │   └── user.ts
-├── fixtures/                   # Fixtures personalizadas do Playwright
+├── fixtures/                
 │   └── index.ts
-├── pages/                      # Page Objects, um para cada página
+├── pages/                   
 │   ├── manager/
-│   │   └── page-manager.ts     # Centraliza o acesso aos Page Objects
+│   │   └── page-manager.ts    
 │   ├── authentication-page.ts
 │   ├── base-page.ts
 │   ├── registration-page.ts
 │   ├── task-management-page.ts
 ├── tests/                    
 │   ├── setup/
-│   │   └── auth-setup.ts       # Autentica uma vez e salva a sessão
+│   │   └── auth-setup.ts      
 │   ├── authentication-spec.ts
 │   ├── registration-spec.ts
 │   ├── task-filter-spec.ts
 │   └── task-management-spec.ts
 ├── utils/  
-│   └── date.ts                 # Funções auxiliares para manipulação de datas
-├── .gitignore                  # Arquivos e pastas ignorados pelo Git
+│   └── date.ts                
+├── .gitignore                
 ├── package-lock.json
 ├── package.json
-├── playwright.config.ts        # Configuração do Playwright
+├── playwright.config.ts      
 ├── README.md
-└── tsconfig.json               # Configuração do TypeScript
+└── tsconfig.json          
 ```
 
 ---
