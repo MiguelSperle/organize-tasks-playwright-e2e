@@ -1,5 +1,6 @@
 import { test as base } from '@playwright/test';
 import { PageManager } from '../pages/manager/page-manager';
+import { user } from '../data/user';
 import { tasks } from '../data/tasks';
 
 /**
@@ -15,12 +16,28 @@ import { tasks } from '../data/tasks';
 
 type TestFixtures = {
     pm: PageManager;
+    configureAuthenticationState: void;
     tasksInStorage: void;
 };
 
 export const test = base.extend<TestFixtures>({
     pm: async ({ page }, use) => {
         await use(new PageManager(page));
+    },
+
+    configureAuthenticationState: async ({ page, baseURL }, use) => {
+        await page.context().addCookies([
+            {
+                name: 'session-identifier',
+                value: user.credentials.identifiers.email,
+                url: baseURL!,
+                httpOnly: false,
+                secure: new URL(baseURL!).protocol === 'https:',
+                sameSite: 'Lax',
+            }
+        ]);
+
+        await use();
     },
 
     tasksInStorage: async ({ page }, use) => {

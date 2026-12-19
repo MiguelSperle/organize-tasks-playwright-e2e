@@ -1,1 +1,0 @@
-export const AUTHENTICATION_STATE_PATH: string = 'playwright/.auth/user.json';

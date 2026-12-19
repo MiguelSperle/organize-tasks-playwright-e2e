@@ -1,11 +1,8 @@
 import { test, expect } from '../fixtures';
-import { AUTHENTICATION_STATE_PATH } from '../constants';
 import { tasks, TaskStatus } from '../data/tasks';
 
-test.use({ storageState: AUTHENTICATION_STATE_PATH });
-
 test.describe('E2E Tests - Task Filter', () => {
-    test.beforeEach(async ({ pm }) => {
+    test.beforeEach(async ({ pm, configureAuthenticationState }) => {
         await pm.onTaskManagementPage().goto();
     });
 

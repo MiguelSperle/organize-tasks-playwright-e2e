@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { validateBaseURL } from './utils/validations';
 import 'dotenv/config';
 
 export default defineConfig({
@@ -9,20 +10,14 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,   /* Opt out of parallel tests on CI. */
   reporter: 'html',
   use: {
-    baseURL: process.env.WEBSITE_BASE_URL,
+    baseURL: validateBaseURL(process.env.BASE_URL),
     trace: 'on-first-retry'
   },
   projects: [
     {
-      name: 'authentication-setup',
-      testMatch: '**/authentication-setup.ts'
-    },
-
-    {
       name: 'chromium',
       testMatch: '**/*-spec.ts',
-      use: { ...devices['Desktop Chrome'] },
-      dependencies: ['authentication-setup']
+      use: { ...devices['Desktop Chrome'] }
     }
   ]
 });
