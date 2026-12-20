@@ -9,36 +9,15 @@ on:
 
 concurrency:
   group: playwright-e2e-tests-${{ github.event_name }}-${{ github.ref }}
-  # Cancela execuções antigas do workflow para dar lugar à nova execução, apenas em pull requests
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  # cancela qualquer execução anterior que ainda esteja em andamento, tanto para PUSH quanto para PR
+  cancel-in-progress: true
 
 env:
   BASE_URL: ${{ vars.BASE_URL }}
 
 jobs:
-  full:
-    if: github.event_name == 'push' || github.event_name == 'pull_request'
-    timeout-minutes: 30
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
-        with:
-          node-version: lts/*
-          cache: npm
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: npx playwright test
-      - uses: actions/upload-artifact@v6
-        if: ${{ !cancelled() }}
-        with:
-          name: playwright-report-full
-          path: playwright-report/
-          retention-days: 30
-
   smoke:
-    if: github.event_name == 'workflow_dispatch'
-    timeout-minutes: 15
+    timeout-minutes: 10
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -55,3 +34,23 @@ jobs:
           name: playwright-report-smoke
           path: playwright-report/
           retention-days: 7
+
+  remaining:
+    needs: smoke
+    timeout-minutes: 20
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --grep-invert @smoke
+      - uses: actions/upload-artifact@v6
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report-remaining
+          path: playwright-report/
+          retention-days: 14
