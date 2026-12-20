@@ -1,4 +1,4 @@
-export function formatDate(isoDate: string): string {
+export const formatDate = (isoDate: string): string => {
     const [year, month, day] = isoDate.split('-');
     return `${day}/${month}/${year}`;
-}
+};
