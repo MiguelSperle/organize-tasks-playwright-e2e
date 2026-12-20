@@ -25,8 +25,8 @@ export const test = base.extend<TestFixtures>({
         await use(new PageManager(page));
     },
 
-    configureAuthenticationState: async ({ page, baseURL }, use) => {
-        await page.context().addCookies([
+    configureAuthenticationState: async ({ context, baseURL }, use) => {
+        await context.addCookies([
             {
                 name: 'session-identifier',
                 value: user.credentials.identifiers.email,
