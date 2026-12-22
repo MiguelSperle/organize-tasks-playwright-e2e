@@ -1,5 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
-import { validateBaseURL } from './utils/validation';
+import { validateEnvironmentVariable } from './utils/validation';
 import 'dotenv/config';
 
 export default defineConfig({
@@ -10,7 +10,7 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,   /* Opt out of parallel tests on CI. */
   reporter: 'html',
   use: {
-    baseURL: validateBaseURL(process.env.BASE_URL),
+    baseURL: validateEnvironmentVariable('BASE_URL', process.env.BASE_URL),
     trace: 'on-first-retry'
   },
   projects: [

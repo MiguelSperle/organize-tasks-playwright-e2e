@@ -8,19 +8,20 @@ Projeto de automação de Testes End-to-End (E2E) para o site [Organize Tasks](h
 
 ## 📑 Sumário
 
-1. [Visão geral](#-visão-geral)
-2. [Pré-requisitos e instalação](#-pré-requisitos-e-instalação)
-3. [Execução dos testes](#-execução-dos-testes)
+1. [Visão geral](#visão-geral)
+2. [Pré-requisitos e instalação](#pré-requisitos-e-instalação)
+3. [Configuração de ambiente](#configuração-de-ambiente)
+4. [Execução dos testes](#execução-dos-testes)
 
 ---
 
-## 🎯 Visão geral
+## Visão geral
 
 O objetivo deste projeto é validar os principais fluxos do site [Organize Tasks](https://organize-tasks-one-delta.vercel.app), simulando o comportamento real de um usuário.
 
 ---
 
-## ✅ Pré-requisitos e instalação
+## Pré-requisitos e instalação
 
 [Node.js](https://nodejs.org) (recomenda-se a versão LTS).
 
@@ -38,7 +39,17 @@ npx playwright install chromium
 
 ---
 
-## ▶️ Execução dos testes
+## Configuração de ambiente
+
+Crie um arquivo `.env` na raiz do projeto com o seguinte conteúdo:
+
+```env
+BASE_URL=https://organize-tasks-one-delta.vercel.app
+```
+
+---
+
+## Execução dos testes
 
 ```bash
 # Executa todos os testes
