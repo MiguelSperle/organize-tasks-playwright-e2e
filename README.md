@@ -1,6 +1,6 @@
 # OrganizeTasks – Testes End-to-End (E2E)
 
-Projeto de automação de Testes End-to-End (E2E) para o site [OrganizeTasks](https://organize-tasks-one-delta.vercel.app), desenvolvido com **Playwright** e **TypeScript**, seguindo o padrão **Page Object Model (POM)**.
+Projeto de automação de Testes End-to-End (E2E) para o site [OrganizeTasks](https://organize-tasks-one-delta.vercel.app), desenvolvido com **Playwright** e **TypeScript**, seguindo o padrão **Page Object Model (POM)** e boas práticas como a criação e reutilização de **Fixtures** para compartilhar recursos e preparar os cenários de teste.
 
 > 📌 **Status:** Concluído.
 
