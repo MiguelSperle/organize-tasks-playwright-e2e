@@ -2,7 +2,7 @@
 
 Projeto de automação de Testes End-to-End (E2E) para o site [OrganizeTasks](https://organize-tasks-one-delta.vercel.app), desenvolvido com **Playwright** e **TypeScript**, seguindo o padrão **Page Object Model (POM)** e boas práticas, como a criação e reutilização de **Fixtures** para compartilhar recursos e preparar os cenários de teste.
 
-> 📌 **Status:** Concluído.
+> 📌 **status:** concluído.
 
 ---
 
@@ -78,6 +78,6 @@ npx playwright show-report
 
 ## Documentação dos cenários e casos de teste
 
-A documentação dos [cenários e casos de teste](https://app.notion.com/p/OrganizeTasks-Automa-o-de-Testes-End-to-End-E2E-440b8540119c801b9564f775f15d0bc4?source=copy_link) está disponível para consulta.
+Os [cenários e casos de teste](https://app.notion.com/p/OrganizeTasks-Automa-o-de-Testes-End-to-End-E2E-440b8540119c801b9564f775f15d0bc4?source=copy_link) já podem ser consultados no Notion.
 
-> 🚨 **Observação:** A documentação ainda está em construção e está sendo disponibilizada gradualmente.
+> 🚨 **observação:** esse material ainda está sendo construído e está sendo disponibilizado gradualmente.
