@@ -12,6 +12,7 @@ Projeto de automação de Testes End-to-End (E2E) para o site [OrganizeTasks](ht
 2. [Pré-requisitos e instalação](#pré-requisitos-e-instalação)
 3. [Configuração de ambiente](#configuração-de-ambiente)
 4. [Execução dos testes](#execução-dos-testes)
+5. [Documentação dos cenários e casos de teste](#documentação-dos-cenários-e-casos-de-teste)
 
 ---
 
@@ -75,4 +76,8 @@ npx playwright show-report
 
 ---
 
+## Documentação dos cenários e casos de teste
 
+A documentação dos [cenários e casos de teste](https://app.notion.com/p/OrganizeTasks-Automa-o-de-Testes-End-to-End-E2E-440b8540119c801b9564f775f15d0bc4?source=copy_link) está disponível para consulta.
+
+> 🚨 **Observação:** A documentação ainda está em construção e está sendo disponibilizada gradualmente.
