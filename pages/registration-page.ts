@@ -27,10 +27,10 @@ export class RegistrationPage extends BasePage {
     }
 
     async registerUser(name: string, username: string, email: string, password: string): Promise<void> {
-        await this.nameInput.fill(name);
-        await this.usernameInput.fill(username);
-        await this.emailInput.fill(email);
-        await this.passwordInput.fill(password);
+        if (name) await this.nameInput.fill(name);
+        if (username) await this.usernameInput.fill(username);
+        if (email) await this.emailInput.fill(email);
+        if (password) await this.passwordInput.fill(password);
         await this.registerButton.click();
     }
 }

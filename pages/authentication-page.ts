@@ -19,8 +19,8 @@ export class AuthenticationPage extends BasePage {
     }
 
     async authenticateUser(identifier: string, password: string): Promise<void> {
-        await this.identifierInput.fill(identifier);
-        await this.passwordInput.fill(password);
+        if (identifier) await this.identifierInput.fill(identifier);
+        if (password) await this.passwordInput.fill(password);
         await this.authenticateButton.click();
     }
 }
