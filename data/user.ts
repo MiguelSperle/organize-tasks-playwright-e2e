@@ -1,11 +1,13 @@
-type User = {
-    credentials: {
-        identifiers: {
-            email: string;
-            username: string;
-        };
-        password: string;
+type Credentials = {
+    identifiers: {
+        email: string;
+        username: string;
     };
+    password: string;
+};
+
+type User = {
+    credentials: Credentials;
     profile: {
         name: string;
     };
