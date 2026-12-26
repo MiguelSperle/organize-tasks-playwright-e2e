@@ -78,6 +78,6 @@ npx playwright show-report
 
 ## Documentação dos cenários e casos de teste
 
-Os [cenários e casos de teste](https://app.notion.com/p/OrganizeTasks-Automa-o-de-Testes-End-to-End-E2E-440b8540119c801b9564f775f15d0bc4?source=copy_link) já podem ser consultados no Notion.
+Alguns [cenários e casos de teste](https://app.notion.com/p/OrganizeTasks-Automa-o-de-Testes-End-to-End-E2E-440b8540119c801b9564f775f15d0bc4) já podem ser consultados no Notion.
 
 > 🚨 **observação:** esse material ainda está sendo construído e está sendo disponibilizado gradualmente.
