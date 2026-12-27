@@ -28,7 +28,7 @@ test.describe('E2E Tests - Registration', () => {
                 message: 'Please fill in the fields'
             },
             {
-                scenario: 'the name field is empty',
+                scenario: 'the "Name" field is empty',
                 name: '',
                 username: user.credentials.identifiers.username,
                 email: user.credentials.identifiers.email,
@@ -37,7 +37,7 @@ test.describe('E2E Tests - Registration', () => {
             },
 
             {
-                scenario: 'the username field is empty',
+                scenario: 'the "Username" field is empty',
                 name: user.profile.name,
                 username: '',
                 email: user.credentials.identifiers.email,
@@ -46,7 +46,7 @@ test.describe('E2E Tests - Registration', () => {
             },
 
             {
-                scenario: 'the email field is empty',
+                scenario: 'the "Email" field is empty',
                 name: user.profile.name,
                 username: user.credentials.identifiers.username,
                 email: '',
@@ -55,12 +55,12 @@ test.describe('E2E Tests - Registration', () => {
             },
 
             {
-                scenario: 'the password field is empty',
+                scenario: 'the "Password" field is empty',
                 name: user.profile.name,
                 username: user.credentials.identifiers.username,
                 email: user.credentials.identifiers.email,
                 password: '',
-                message: 'Enter a password'
+                message: 'Enter your password'
             }
         ];
 
@@ -92,8 +92,7 @@ test.describe('E2E Tests - Registration', () => {
 
     test('should display an error when trying to register the user with data different from the accepted data', async ({ pm }) => {
         await pm.onRegistrationPage().registerUser(
-            'Some Different Name', 'some.different.username',
-            'somedifferentemail@gmail.com', 'somedifferentpassword'
+            'Some Different Name', 'some.different.username', 'somedifferentemail@gmail.com', 'somedifferentpassword'
         );
 
         await expect(pm.onRegistrationPage().searchByText('Only the user data displayed below will be accepted')).toBeVisible();

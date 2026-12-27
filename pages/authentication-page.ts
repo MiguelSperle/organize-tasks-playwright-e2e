@@ -2,11 +2,11 @@ import { Locator } from '@playwright/test';
 import { BasePage } from './base-page';
 
 export class AuthenticationPage extends BasePage {
-    get identifierInput(): Locator {
+    get emailOrUsernameField(): Locator {
         return this.page.getByLabel('Email or Username');
     }
 
-    get passwordInput(): Locator {
+    get passwordField(): Locator {
         return this.page.getByLabel('Password');
     }
 
@@ -18,9 +18,9 @@ export class AuthenticationPage extends BasePage {
         await this.page.goto('/');
     }
 
-    async authenticateUser(identifier: string, password: string): Promise<void> {
-        if (identifier) await this.identifierInput.fill(identifier);
-        if (password) await this.passwordInput.fill(password);
+    async authenticateUser(emailOrUsername: string, password: string): Promise<void> {
+        if (emailOrUsername) await this.emailOrUsernameField.fill(emailOrUsername);
+        if (password) await this.passwordField.fill(password);
         await this.authenticateButton.click();
     }
 }

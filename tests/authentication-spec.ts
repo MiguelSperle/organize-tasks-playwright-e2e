@@ -14,7 +14,7 @@ test.describe('E2E Tests - Authentication', () => {
             await pm.onAuthenticationPage().authenticateUser(identifier, user.credentials.password);
 
             const cookies: Cookie[] = await page.context().cookies();
-            const sessionCookie: Cookie | undefined = cookies.find(cookie => cookie.name === 'session-identifier');
+            const sessionCookie: Cookie | undefined = cookies.find(cookie => cookie.name === 'session');
 
             expect(sessionCookie).toBeDefined();
 
@@ -23,32 +23,32 @@ test.describe('E2E Tests - Authentication', () => {
     }
 
     const emptyAuthenticationFields: {
-        scenario: string; identifier: string; password: string; message: string
+        scenario: string; emailOrUsername: string; password: string; message: string
     }[] = [
-            { scenario: 'all fields are empty', identifier: '', password: '', message: 'Please fill in the fields' },
-            { scenario: 'the identifier field is empty', identifier: '', password: user.credentials.password, message: 'Enter your email or username' },
-            { scenario: 'the password field is empty', identifier: user.credentials.identifiers.email, password: '', message: 'Enter a password' },
+            { scenario: 'all fields are empty', emailOrUsername: '', password: '', message: 'Please fill in the fields' },
+            { scenario: 'the "Email or Username" field is empty', emailOrUsername: '', password: user.credentials.password, message: 'Enter your email or username' },
+            { scenario: 'the "Password" field is empty', emailOrUsername: user.credentials.identifiers.email, password: '', message: 'Enter your password' },
         ];
 
-    for (const { scenario, identifier, password, message } of emptyAuthenticationFields) {
+    for (const { scenario, emailOrUsername, password, message } of emptyAuthenticationFields) {
         test(`should display an error when trying to authenticate the user when ${scenario}`, async ({ pm }) => {
-            await pm.onAuthenticationPage().authenticateUser(identifier, password);
+            await pm.onAuthenticationPage().authenticateUser(emailOrUsername, password);
 
             await expect(pm.onAuthenticationPage().searchByText(message)).toBeVisible();
         });
     }
 
     const incorrectAuthenticationCredentials: {
-        scenario: string; identifier: string; password: string
+        scenario: string; emailOrUsername: string; password: string
     }[] = [
-            { scenario: 'an incorrect password', identifier: user.credentials.identifiers.email, password: 'incorrect_password' },
-            { scenario: 'an incorrect identifier', identifier: 'incorrect_identifier', password: user.credentials.password },
-            { scenario: 'an incorrect identifier and password', identifier: 'incorrect_identifier', password: 'incorrect_password' }
+            { scenario: 'an incorrect password', emailOrUsername: user.credentials.identifiers.email, password: 'incorrect_password' },
+            { scenario: 'an incorrect username', emailOrUsername: 'incorrect_username', password: user.credentials.password },
+            { scenario: 'an incorrect username and password', emailOrUsername: 'incorrect_username', password: 'incorrect_password' }
         ];
 
-    for (const { scenario, identifier, password } of incorrectAuthenticationCredentials) {
+    for (const { scenario, emailOrUsername, password } of incorrectAuthenticationCredentials) {
         test(`should display an error when trying to authenticate the user with ${scenario}`, async ({ pm }) => {
-            await pm.onAuthenticationPage().authenticateUser(identifier, password);
+            await pm.onAuthenticationPage().authenticateUser(emailOrUsername, password);
 
             await expect(pm.onAuthenticationPage().searchByText('Incorrect credentials')).toBeVisible();
         });
