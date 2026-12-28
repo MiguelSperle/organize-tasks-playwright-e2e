@@ -20,7 +20,7 @@ Projeto de automação de Testes End-to-End (E2E) para o site [OrganizeTasks](ht
 
 O objetivo deste projeto é validar os principais fluxos do site [OrganizeTasks](https://organize-tasks-one-delta.vercel.app), simulando o comportamento real de um usuário.
 
-Esse projeto contém 31 testes automatizados, dentre eles, cadastro e autenticação, além da gestão e filtragem de tarefas, incluindo ainda situações comuns, como campos não preenchidos e credenciais inválidas.
+Esse projeto contém 31 testes automatizados, envolvendo cadastro e autenticação, além da gestão e filtragem de tarefas, incluindo ainda situações comuns, como campos não preenchidos e credenciais inválidas.
 
 ---
 
