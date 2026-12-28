@@ -42,8 +42,8 @@ test.describe('E2E Tests - Authentication', () => {
         scenario: string; emailOrUsername: string; password: string
     }[] = [
             { scenario: 'an incorrect password', emailOrUsername: user.credentials.identifiers.email, password: 'incorrect_password' },
-            { scenario: 'an incorrect username', emailOrUsername: 'incorrect_username', password: user.credentials.password },
-            { scenario: 'an incorrect username and password', emailOrUsername: 'incorrect_username', password: 'incorrect_password' }
+            { scenario: 'an incorrect identifier', emailOrUsername: 'incorrect_identifier', password: user.credentials.password },
+            { scenario: 'an incorrect identifier and password', emailOrUsername: 'incorrect_identifier', password: 'incorrect_password' }
         ];
 
     for (const { scenario, emailOrUsername, password } of incorrectAuthenticationCredentials) {
