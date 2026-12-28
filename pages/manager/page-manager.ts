@@ -1,16 +1,16 @@
 import { Page } from "@playwright/test";
 import { AuthenticationPage } from '../authentication-page';
-import { RegistrationPage } from '../registration-page';
+import { UserRegistrationPage } from '../user-registration-page';
 import { TaskManagementPage } from '../task-management-page';
 
 export class PageManager {
     private readonly authenticationPage: AuthenticationPage;
-    private readonly registrationPage: RegistrationPage;
+    private readonly userRegistrationPage: UserRegistrationPage;
     private readonly taskManagementPage: TaskManagementPage;
 
     constructor(private readonly page: Page) {
         this.authenticationPage = new AuthenticationPage(this.page);
-        this.registrationPage = new RegistrationPage(this.page);
+        this.userRegistrationPage = new UserRegistrationPage(this.page);
         this.taskManagementPage = new TaskManagementPage(this.page);
     }
 
@@ -18,8 +18,8 @@ export class PageManager {
         return this.authenticationPage;
     }
 
-    onRegistrationPage(): RegistrationPage {
-        return this.registrationPage;
+    onUserRegistrationPage(): UserRegistrationPage {
+        return this.userRegistrationPage;
     }
 
     onTaskManagementPage(): TaskManagementPage {

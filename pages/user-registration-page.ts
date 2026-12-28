@@ -1,7 +1,7 @@
 import { Locator } from '@playwright/test';
 import { BasePage } from './base-page';
 
-export class RegistrationPage extends BasePage {
+export class UserRegistrationPage extends BasePage {
     get nameField(): Locator {
         return this.page.getByLabel('Name', { exact: true });
     }
