@@ -35,7 +35,7 @@ export class TaskManagementPage extends BasePage {
         return this.page.getByTestId('task-card');
     }
 
-    get statusDropdownMenuFilter(): Locator {
+    get dropdownMenuFilter(): Locator {
         return this.page.getByLabel('Filter by status');
     }
 
@@ -95,7 +95,7 @@ export class TaskManagementPage extends BasePage {
         await this.statusBadgeButton(title).click();
     }
 
-    async filterTasksByStatus(option: 'All' | TaskStatus): Promise<void> {
-        await this.statusDropdownMenuFilter.selectOption(option);
+    async filterBy(filterOption: 'All' | TaskStatus): Promise<void> {
+        await this.dropdownMenuFilter.selectOption(filterOption);
     }
 }
