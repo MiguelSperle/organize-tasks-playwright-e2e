@@ -1,6 +1,6 @@
 import { test, expect } from '../fixtures';
 import { user } from '../data/user';
-import { type Cookie } from '@playwright/test';
+import type { Cookie } from '@playwright/test';
 
 test.describe('E2E Tests - Authentication', () => {
     test.beforeEach(async ({ pm }) => {
