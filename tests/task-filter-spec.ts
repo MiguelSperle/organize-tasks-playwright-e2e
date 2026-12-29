@@ -1,5 +1,5 @@
 import { test, expect } from '../fixtures';
-import { tasks, TaskStatus } from '../data/tasks';
+import { tasks, type TaskStatus } from '../data/tasks';
 
 test.describe('E2E Tests - Task Filter', () => {
     test.beforeEach(async ({ pm, configureAuthenticationState }) => {
@@ -32,7 +32,7 @@ test.describe('E2E Tests - Task Filter', () => {
         ];
 
     for (const { option, visibleTitles, hiddenTitles } of statusFilterOptions) {
-        test(`should filter tasks by status using the "${option}" option`, async ({ pm, tasksInStorage }) => {
+        test(`should filter the tasks using the "${option}" option`, async ({ pm, tasksInStorage }) => {
             await pm.onTaskManagementPage().filterTasksByStatus(option);
 
             for (const visibleTitle of visibleTitles) {

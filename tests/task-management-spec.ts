@@ -1,5 +1,5 @@
 import { test, expect } from '../fixtures';
-import { tasks, TaskStatus } from '../data/tasks';
+import { tasks, type TaskStatus } from '../data/tasks';
 import { formatDate } from '../utils/date';
 
 test.describe('E2E Tests - Task Management', () => {
